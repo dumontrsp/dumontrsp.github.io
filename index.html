@@ -19,23 +19,24 @@
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#0b1c29; --surface:#10283a; --ink:#e6f0f3; --muted:#93acba; --line:#1f3b4e;
-    --accent:#5cc8d0; --accent-ink:#0b1c29; --hero:#081520; --hero-ink:#eaf3f5; --hero-line:#5cc8d0;
+    --accent:#5cc8d0; --accent-ink:#0b1c29; --hero:#081520;
   }
 }
 :root[data-theme="dark"]{
   --bg:#0b1c29; --surface:#10283a; --ink:#e6f0f3; --muted:#93acba; --line:#1f3b4e;
-  --accent:#5cc8d0; --accent-ink:#0b1c29; --hero:#081520; --hero-ink:#eaf3f5; --hero-line:#5cc8d0;
+  --accent:#5cc8d0; --accent-ink:#0b1c29; --hero:#081520;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 .97rem/1.6 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
 html[lang="fr"] [data-l="en"], html[lang="en"] [data-l="fr"]{display:none !important}
+.wrap{max-width:74rem;margin:0 auto;padding-left:1.5rem;padding-right:1.5rem}
 
 /* Navigation */
 .nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav-in{max-width:62rem;margin:0 auto;padding:.7rem 1.5rem;display:flex;align-items:center;gap:1.5rem}
+.nav-in{display:flex;align-items:center;gap:1.5rem;padding-top:.6rem;padding-bottom:.6rem}
 .nav .brand{font:500 1.15rem var(--serif);text-decoration:none;margin-right:auto}
 .nav a.link{font-size:.9rem;color:var(--muted);text-decoration:none}
 .nav a.link:hover{color:var(--ink)}
@@ -47,74 +48,82 @@ html[lang="fr"] [data-l="en"], html[lang="en"] [data-l="fr"]{display:none !impor
 /* Hero */
 .hero{position:relative;background:var(--hero);color:var(--hero-ink);overflow:hidden}
 .hero svg.contours{position:absolute;inset:0;width:100%;height:100%;color:var(--hero-line);opacity:.28;pointer-events:none}
-.hero-in{position:relative;max-width:62rem;margin:0 auto;padding:5.5rem 1.5rem 5rem;display:flex;gap:3rem;align-items:center}
-.photo{flex:none;width:9.5rem;height:9.5rem;border-radius:50%;background:#16394f;border:2px solid var(--hero-line);overflow:hidden;display:grid;place-items:center;font:500 2.6rem var(--serif);color:var(--hero-line)}
+.hero-in{position:relative;display:flex;gap:2rem;align-items:center;padding-top:2.8rem;padding-bottom:2.8rem}
+.photo{flex:none;width:8.5rem;height:8.5rem;border-radius:50%;background:#16394f;border:2px solid var(--hero-line);overflow:hidden;display:grid;place-items:center;font:500 2.4rem var(--serif);color:var(--hero-line)}
 .photo img{width:100%;height:100%;object-fit:cover;display:block}
-.hero h1{font:400 clamp(2.6rem,7vw,4.4rem)/1.02 var(--serif);letter-spacing:-.02em;margin:0 0 .6rem}
-.hero .role{font-size:1.15rem;margin:0 0 1.4rem;color:#bcd3da;max-width:34rem}
-.status{display:inline-flex;align-items:center;gap:.6rem;font-size:.92rem;border:1px solid #2c5166;border-radius:999px;padding:.4rem .9rem;margin-bottom:1.8rem}
+.hero h1{font:400 clamp(2.4rem,6vw,3.6rem)/1.02 var(--serif);letter-spacing:-.02em;margin:0 0 .5rem}
+.hero .role{font-size:1.08rem;margin:0 0 1.1rem;color:#bcd3da;max-width:38rem}
+.status{display:inline-flex;align-items:center;gap:.6rem;font-size:.9rem;border:1px solid #2c5166;border-radius:999px;padding:.35rem .85rem;margin:0 1rem 1rem 0}
 .status i{width:.55rem;height:.55rem;border-radius:50%;background:var(--hero-line);box-shadow:0 0 0 4px rgba(92,200,208,.2)}
-.btns{display:flex;flex-wrap:wrap;gap:.7rem}
-.btn{font:500 .92rem var(--sans);text-decoration:none;padding:.6rem 1.1rem;border-radius:6px;border:1px solid #2c5166;color:var(--hero-ink)}
+.btns{display:inline-flex;flex-wrap:wrap;gap:.6rem;vertical-align:top}
+.btn{font:500 .9rem var(--sans);text-decoration:none;padding:.5rem 1rem;border-radius:6px;border:1px solid #2c5166;color:var(--hero-ink)}
 .btn:hover{border-color:var(--hero-line)}
 .btn.main{background:var(--hero-line);border-color:var(--hero-line);color:#08202c}
 .btn.main:hover{filter:brightness(1.08)}
-@media (max-width:720px){.hero-in{flex-direction:column;align-items:flex-start;gap:1.8rem;padding:3.5rem 1.5rem}.photo{width:7.5rem;height:7.5rem}}
+@media (max-width:640px){.hero-in{flex-direction:column;align-items:flex-start;gap:1.2rem}.photo{width:6.5rem;height:6.5rem}}
 
-/* Sections */
-main{max-width:62rem;margin:0 auto;padding:0 1.5rem}
-section{padding:4rem 0 1rem}
-h2{font:400 2rem/1.15 var(--serif);letter-spacing:-.01em;margin:0 0 1.8rem}
-h3{font:600 .95rem var(--sans);margin:2.4rem 0 .4rem;color:var(--accent)}
-p{margin:0 0 1rem}
-.lead{font:400 1.35rem/1.55 var(--serif);max-width:42rem}
+/* Mise en page CV : colonne latérale + colonne principale */
+.layout{display:grid;grid-template-columns:18.5rem minmax(0,1fr);gap:3rem;align-items:start;padding-top:2.5rem;padding-bottom:3rem}
+aside{display:flex;flex-direction:column;gap:1.8rem;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.5rem}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr;gap:2rem}
+  aside{order:2}
+}
+section{margin:0 0 2.4rem}
+section:last-child{margin-bottom:0}
+h2{font:400 1.7rem/1.15 var(--serif);letter-spacing:-.01em;margin:0 0 1rem;padding-bottom:.5rem;border-bottom:1px solid var(--line)}
+aside h2{font-size:1.2rem;margin-bottom:.8rem}
+h3{font:600 .9rem var(--sans);margin:1.6rem 0 .3rem;color:var(--accent)}
+aside h3{margin:.9rem 0 .4rem;color:var(--muted);font-weight:500;font-size:.82rem}
+aside h3:first-of-type{margin-top:0}
+p{margin:0 0 .8rem}
+.lead{font:400 1.2rem/1.55 var(--serif);margin:0}
 
-/* Skills */
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:2rem}
-.skills h3{margin-top:0}
-.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:0;padding:0;list-style:none}
-.chips li{font-size:.88rem;padding:.25rem .7rem;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+/* Colonne latérale */
+.chips{display:flex;flex-wrap:wrap;gap:.35rem;margin:0;padding:0;list-style:none}
+.chips li{font-size:.82rem;padding:.15rem .6rem;border:1px solid var(--line);border-radius:999px;background:var(--bg)}
+.plain{margin:0;padding:0;list-style:none;font-size:.9rem}
+.plain li{padding:.45rem 0;border-bottom:1px solid var(--line)}
+.plain li:first-child{border-top:1px solid var(--line)}
+.plain b{display:block;font-weight:600}
+.plain span{color:var(--muted)}
+.contact-list{margin:0;padding:0;list-style:none;font-size:.9rem}
+.contact-list li{padding:.3rem 0;overflow-wrap:anywhere}
+.contact-list a{text-decoration:none;border-bottom:1px solid var(--line)}
+.contact-list a:hover{border-color:var(--accent)}
+.contact-list small{display:block;color:var(--muted);font-size:.78rem}
 
-/* Projects */
+/* Projets */
 .proj{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.proj li{display:grid;grid-template-columns:1fr auto;gap:.2rem 1.5rem;padding:1.1rem 0;border-bottom:1px solid var(--line)}
+.proj li{display:grid;grid-template-columns:1fr auto;gap:.1rem 1.2rem;padding:.8rem 0;border-bottom:1px solid var(--line)}
 .proj b{font-weight:600}
-.proj p{margin:0;color:var(--muted);grid-column:1}
-.proj .tags{grid-column:2;grid-row:1 / span 2;align-self:center;text-align:right;font-size:.82rem;color:var(--muted);max-width:11rem}
+.proj p{margin:0;color:var(--muted);grid-column:1;font-size:.92rem}
+.proj .tags{grid-column:2;grid-row:1 / span 2;align-self:center;text-align:right;font-size:.8rem;color:var(--muted);max-width:9rem}
 @media (max-width:640px){.proj li{grid-template-columns:1fr}.proj .tags{grid-column:1;grid-row:auto;text-align:left;max-width:none}}
 
-/* Timeline */
+/* Parcours */
 .tl{list-style:none;margin:0;padding:0 0 0 1.4rem;border-left:2px solid var(--line)}
-.tl li{position:relative;padding:0 0 2rem 1rem}
-.tl li::before{content:"";position:absolute;left:calc(-1.4rem - 7px);top:.5rem;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
-.tl .when{font-size:.85rem;color:var(--muted)}
-.tl h4{font:500 1.25rem/1.3 var(--serif);margin:.1rem 0 .3rem}
-.tl p{color:var(--muted);margin:0 0 .4rem}
-.tl ul{margin:.3rem 0 0;padding-left:1.1rem;color:var(--muted)}
+.tl li{position:relative;padding:0 0 1.3rem 1rem}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:calc(-1.4rem - 7px);top:.45rem;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.tl .when{font-size:.82rem;color:var(--muted)}
+.tl h4{font:500 1.15rem/1.3 var(--serif);margin:.1rem 0 .25rem}
+.tl p{color:var(--muted);margin:0 0 .3rem;font-size:.92rem}
+.tl ul{margin:.2rem 0 0;padding-left:1.1rem;color:var(--muted);font-size:.92rem}
+.jobs{color:var(--muted);font-size:.88rem;margin:1rem 0 0}
 
-/* Bottom */
-.two{max-width:36rem}
-.plain{margin:0;padding:0;list-style:none}
-.plain li{padding:.55rem 0;border-bottom:1px solid var(--line)}
-.plain li:first-child{border-top:1px solid var(--line)}
-.contact{padding-bottom:4rem}
-.contact .links{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
-.contact .btn{color:var(--ink);border-color:var(--line);background:var(--surface)}
-.contact .btn:hover{border-color:var(--accent)}
-.contact .btn.main{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-footer{border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;padding:1.5rem}
-footer div{max-width:62rem;margin:0 auto}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;padding:1.2rem 0}
 @media print{.nav{display:none}.hero svg{display:none}}
 </style>
 </head>
 <body>
 
 <header class="nav">
-  <div class="nav-in">
+  <div class="nav-in wrap">
     <a class="brand" href="#top">Raphaël Dumont</a>
     <a class="link" href="#projects"><span data-l="fr">Projets</span><span data-l="en">Projects</span></a>
-    <a class="link" href="#skills"><span data-l="fr">Compétences</span><span data-l="en">Skills</span></a>
     <a class="link" href="#path"><span data-l="fr">Parcours</span><span data-l="en">Background</span></a>
+    <a class="link" href="#skills"><span data-l="fr">Compétences</span><span data-l="en">Skills</span></a>
     <a class="link" href="#contact">Contact</a>
     <div class="lang" role="group" aria-label="Langue / Language">
       <button type="button" data-set="fr" aria-pressed="true">FR</button>
@@ -125,124 +134,56 @@ footer div{max-width:62rem;margin:0 auto}
 
 <div class="hero" id="top">
   <!-- Courbes bathymétriques / bathymetric contour lines -->
-  <svg class="contours" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2">
+  <svg class="contours" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2">
     <defs>
-      <path id="c" vector-effect="non-scaling-stroke" d="M820 120 C900 70 1010 90 1060 160 C1115 235 1090 330 1010 380 C935 428 830 415 770 355 C705 292 730 175 820 120 Z"/>
+      <path id="c" vector-effect="non-scaling-stroke" d="M820 90 C900 40 1010 60 1060 130 C1115 205 1090 300 1010 350 C935 398 830 385 770 325 C705 262 730 145 820 90 Z"/>
     </defs>
     <g>
-      <use href="#c" transform="translate(900 250) scale(.35) translate(-900 -250)"/>
-      <use href="#c" transform="translate(900 250) scale(.62) translate(-900 -250)"/>
-      <use href="#c" transform="translate(900 250) scale(.9) translate(-900 -250)"/>
-      <use href="#c" transform="translate(900 250) scale(1.25) translate(-900 -250)"/>
-      <use href="#c" transform="translate(900 250) scale(1.65) translate(-900 -250)"/>
-      <use href="#c" transform="translate(900 250) scale(2.1) translate(-900 -250)"/>
-      <use href="#c" transform="translate(900 250) scale(2.6) translate(-900 -250)"/>
+      <use href="#c" transform="translate(900 220) scale(.35) translate(-900 -220)"/>
+      <use href="#c" transform="translate(900 220) scale(.62) translate(-900 -220)"/>
+      <use href="#c" transform="translate(900 220) scale(.9) translate(-900 -220)"/>
+      <use href="#c" transform="translate(900 220) scale(1.25) translate(-900 -220)"/>
+      <use href="#c" transform="translate(900 220) scale(1.65) translate(-900 -220)"/>
+      <use href="#c" transform="translate(900 220) scale(2.1) translate(-900 -220)"/>
+      <use href="#c" transform="translate(900 220) scale(2.6) translate(-900 -220)"/>
     </g>
   </svg>
-  <div class="hero-in">
-    <div class="photo" aria-hidden="false">
+  <div class="hero-in wrap">
+    <div class="photo">
       <img src="photo.jpg" alt="Raphaël Dumont" onerror="this.remove();this.parentNode.textContent='RD'">
     </div>
     <div>
       <h1>Raphaël Dumont</h1>
       <p class="role" data-l="fr">Élève ingénieur à l’ENSTA, voie d’approfondissement Hydrographie et Océanographie.</p>
       <p class="role" data-l="en">Engineering student at ENSTA, specialising in Hydrography and Oceanography.</p>
-      <p class="status"><i></i>
-        <span data-l="fr">Recherche un stage en hydrographie à partir du 21 mai 2027</span>
+      <p class="status" style="display:inline-flex"><i></i>
+        <span data-l="fr">Stage en hydrographie recherché à partir du 21 mai 2027</span>
         <span data-l="en">Looking for a hydrographic internship from 21 May 2027</span>
       </p>
-      <div class="btns">
+      <span class="btns">
         <a class="btn main" href="mailto:raphael.dumont@ensta.fr"><span data-l="fr">M’écrire</span><span data-l="en">Get in touch</span></a>
         <a class="btn" id="cv" href="CV_Ensta.pdf" download><span data-l="fr">Télécharger le CV</span><span data-l="en">Download CV</span></a>
-        <a class="btn" href="https://github.com/dumontrsp" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href="https://linkedin.com/in/raphael-dumont974" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
+      </span>
     </div>
   </div>
 </div>
 
-<main>
+<div class="layout wrap">
 
-<section id="about">
-  <p class="lead" data-l="fr">Attiré depuis très jeune par le milieu marin, j’aime mettre à profit mes compétences techniques et scientifiques pour contribuer à la connaissance des océans et relever les défis de l’ingénierie maritime de demain.</p>
-  <p class="lead" data-l="en">Drawn to the marine world from an early age, I enjoy applying my technical and scientific skills to advance our knowledge of the oceans and take on the maritime challenges of tomorrow.</p>
-</section>
+  <!-- Colonne latérale -->
+  <aside>
+    <section id="contact">
+      <h2>Contact</h2>
+      <ul class="contact-list">
+        <li><a href="mailto:raphael.dumont@ensta.fr">raphael.dumont@ensta.fr</a></li>
+        <li><a href="https://linkedin.com/in/raphael-dumont974" target="_blank" rel="noopener">linkedin.com/in/raphael-dumont974</a></li>
+        <li><a href="https://github.com/dumontrsp" target="_blank" rel="noopener">github.com/dumontrsp</a></li>
+        <li>Brest, France</li>
+      </ul>
+    </section>
 
-<section id="projects">
-  <h2><span data-l="fr">Projets</span><span data-l="en">Projects</span></h2>
-
-  <h3 data-l="fr">Projets de terrain</h3><h3 data-l="en">Field projects</h3>
-  <ul class="proj">
-    <li>
-      <b data-l="fr">Biodiversité de la mangrove, Philippines</b><b data-l="en">Mangrove biodiversity, Philippines</b>
-      <p data-l="fr">Suivi et inventaire quantitatif de la biodiversité par transects et quadrats.</p>
-      <p data-l="en">Monitoring and quantitative survey of biodiversity using transects and quadrats.</p>
-      <span class="tags">DLSU</span>
-    </li>
-    <li>
-      <b data-l="fr">Levés topographiques et raccordements géodésiques</b><b data-l="en">Topographic surveys and geodetic control ties</b>
-      <p data-l="fr">Levés de terrain et raccordements géodésiques réalisés à la station totale.</p>
-      <p data-l="en">Field surveys and geodetic control ties carried out with a total station.</p>
-      <span class="tags" data-l="fr">Station totale</span><span class="tags" data-l="en">Total station</span>
-    </li>
-    <li>
-      <b data-l="fr">Levés bathymétriques</b><b data-l="en">Bathymetric surveys</b>
-      <p data-l="fr">Conduite de levés à bord du bateau-école La Mélité.</p>
-      <p data-l="en">Surveys conducted aboard the training vessel La Mélité.</p>
-      <span class="tags" data-l="fr">Bathymétrie</span><span class="tags" data-l="en">Bathymetry</span>
-    </li>
-  </ul>
-
-  <h3 data-l="fr">Projets numériques</h3><h3 data-l="en">Digital projects</h3>
-  <ul class="proj">
-    <li>
-      <b data-l="fr">Suivi du trafic maritime à partir de données AIS</b><b data-l="en">Maritime traffic monitoring from AIS data</b>
-      <p data-l="fr">Traitement Big Data des données AIS des navires, prédiction par IA et visualisation interactive pour une application web.</p>
-      <p data-l="en">Big Data processing of vessel AIS data, AI-based prediction and interactive visualisation for a web application.</p>
-      <span class="tags">ISEN · Big Data, IA</span>
-    </li>
-    <li>
-      <b data-l="fr">Traitement de données bathymétriques</b><b data-l="en">Bathymetric data processing</b>
-      <p data-l="fr">Chaîne de traitement de données bathymétriques.</p>
-      <p data-l="en">Processing workflow for bathymetric data.</p>
-      <span class="tags">Python</span>
-    </li>
-    <li>
-      <b data-l="fr">Géoréférencement</b><b data-l="en">Georeferencing</b>
-      <p data-l="fr">Application de méthodes géodésiques pour géoréférencer des données.</p>
-      <p data-l="en">Application of geodetic methods to georeference data.</p>
-      <span class="tags">QGIS</span>
-    </li>
-    <li>
-      <b data-l="fr">Système proies-prédateurs</b><b data-l="en">Predator-prey system</b>
-      <p data-l="fr">Simulation à partir des équations de Lotka-Volterra.</p>
-      <p data-l="en">Simulation based on the Lotka-Volterra equations.</p>
-      <span class="tags">ISEN · Python</span>
-    </li>
-  </ul>
-
-  <h3 data-l="fr">Projets extrascolaires</h3><h3 data-l="en">Extracurricular projects</h3>
-  <ul class="proj">
-    <li>
-      <b data-l="fr">Ocean Hackathon 2025, projet BR04</b><b data-l="en">Ocean Hackathon 2025, project BR04</b>
-      <p data-l="fr">Conception d’une IA de segmentation audio/vidéo pour l’analyse automatisée de l’environnement sous-marin.</p>
-      <p data-l="en">Design of an audio/video segmentation AI for automated analysis of the underwater environment.</p>
-      <span class="tags" data-l="fr">Hackathon, IA</span><span class="tags" data-l="en">Hackathon, AI</span>
-    </li>
-    <li>
-      <b data-l="fr">Tableau de bord océanographique</b><b data-l="en">Oceanographic dashboard</b>
-      <p data-l="fr">Tableau de bord croisant données océanographiques et indicateurs biologiques.</p>
-      <p data-l="en">Dashboard combining oceanographic data and biological indicators.</p>
-      <span class="tags">Python</span>
-    </li>
-  </ul>
-  <p style="margin-top:1.4rem"><a href="https://github.com/dumontrsp" target="_blank" rel="noopener"><span data-l="fr">Voir le code sur GitHub</span><span data-l="en">See the code on GitHub</span></a></p>
-</section>
-
-<section id="skills">
-  <h2><span data-l="fr">Compétences</span><span data-l="en">Skills</span></h2>
-  <div class="skills">
-    <div>
+    <section id="skills">
+      <h2><span data-l="fr">Compétences</span><span data-l="en">Skills</span></h2>
       <h3 data-l="fr">Domaines</h3><h3 data-l="en">Fields</h3>
       <ul class="chips" data-l="fr">
         <li>Traitement de données bathymétriques</li><li>Océanographie physique</li><li>Géodésie</li><li>Acoustique sous-marine</li><li>SIG</li><li>Météorologie</li><li>GNSS</li>
@@ -250,81 +191,140 @@ footer div{max-width:62rem;margin:0 auto}
       <ul class="chips" data-l="en">
         <li>Bathymetric data processing</li><li>Physical oceanography</li><li>Geodesy</li><li>Underwater acoustics</li><li>GIS</li><li>Meteorology</li><li>GNSS</li>
       </ul>
-    </div>
-    <div>
       <h3 data-l="fr">Outils</h3><h3 data-l="en">Tools</h3>
       <ul class="chips"><li>Python</li><li>QGIS</li><li>Linux</li><li>Matlab</li><li>RStudio</li></ul>
-    </div>
-    <div>
       <h3 data-l="fr">Qualités</h3><h3 data-l="en">Strengths</h3>
       <ul class="chips" data-l="fr"><li>Créatif</li><li>Rigoureux</li><li>Autonome</li><li>Sens relationnel</li></ul>
       <ul class="chips" data-l="en"><li>Creative</li><li>Rigorous</li><li>Independent</li><li>Good interpersonal skills</li></ul>
-    </div>
-  </div>
-</section>
+    </section>
 
-<section id="path">
-  <h2><span data-l="fr">Parcours</span><span data-l="en">Background</span></h2>
-  <ol class="tl">
-    <li>
-      <div class="when" data-l="fr">Diplôme en 2028</div><div class="when" data-l="en">Graduating in 2028</div>
-      <h4>ENSTA, École Nationale Supérieure des Techniques Avancées</h4>
-      <p data-l="fr">Cycle Hydrographie & Océanographie, cursus d’ingénieur en 2 ans, certifié OHI catégorie A.</p>
-      <p data-l="en">Hydrography & Oceanography course, 2-year engineering degree, IHO Category A recognised.</p>
-    </li>
-    <li>
-      <div class="when" data-l="fr">De la prépa au M1</div><div class="when" data-l="en">Prep years to Master’s Year 1</div>
-      <h4>ISEN, Institut supérieur de l’électronique et du numérique</h4>
-      <p data-l="fr">Cycle Numérique et environnement, Brest. Semestres 4 et 8 à l’étranger :</p>
-      <p data-l="en">Digital & Environment programme, Brest. Semesters 4 and 8 abroad:</p>
-      <ul>
-        <li>UPM, Kuala Lumpur: <span data-l="fr">Wildlife Management & Tropical Ecology</span><span data-l="en">Wildlife Management & Tropical Ecology</span></li>
-        <li>DLSU, <span data-l="fr">Manille</span><span data-l="en">Manila</span>: Marine Ecology & Reef Data Software Analysis</li>
-      </ul>
-    </li>
-    <li>
-      <div class="when" data-l="fr">Stage de 4 mois</div><div class="when" data-l="en">4-month internship</div>
-      <h4>IFREMER, Brest</h4>
-      <p data-l="fr">Refonte en Python d’une chaîne de traitement, auparavant gérée par Météo-France, qui calcule en temps réel les courants marins de surface à partir de bouées dérivantes.</p>
-      <p data-l="en">Redesign of a Python processing pipeline, previously run by Météo-France, that computes sea surface currents in real time from drifting buoys.</p>
-    </li>
-  </ol>
-  <p class="when" style="color:var(--muted);font-size:.92rem">
-    <span data-l="fr">Jobs étudiants : baby-sitter, ouvrier agricole.</span>
-    <span data-l="en">Student jobs: babysitter, farm worker, council student worker.</span>
-  </p>
-</section>
-
-<section id="more">
-  <div class="two">
-    <div>
+    <section id="certifications">
       <h2>Certifications</h2>
       <ul class="plain">
-        <li><b>OHI / IHO</b> <span data-l="fr">Catégorie A, Hydrographie</span><span data-l="en">Category A, Hydrography</span></li>
-        <li><b>TOEIC</b> <span data-l="fr">Anglais B2</span><span data-l="en">English B2</span></li>
-        <li><b>PADI</b> Scuba Diving Open Water</li>
-        <li><b>CNED</b> <span data-l="fr">B.A.-BA « climat et biodiversité »</span><span data-l="en">“Climate and Biodiversity” basics</span></li>
-        <li><b>Projet Voltaire</b> <span data-l="fr">Orthographe PRO</span><span data-l="en">French spelling PRO</span></li>
+        <li><b>OHI / IHO</b><span data-l="fr">Catégorie A, Hydrographie</span><span data-l="en">Category A, Hydrography</span></li>
+        <li><b>TOEIC</b><span data-l="fr">Anglais B2</span><span data-l="en">English B2</span></li>
+        <li><b>PADI</b><span>Scuba Diving Open Water</span></li>
+        <li><b>CNED</b><span data-l="fr">B.A.-BA « climat et biodiversité »</span><span data-l="en">“Climate and Biodiversity” basics</span></li>
+        <li><b>Projet Voltaire</b><span data-l="fr">Orthographe PRO</span><span data-l="en">French spelling PRO</span></li>
       </ul>
-    </div>
-  </div>
-</section>
+    </section>
+  </aside>
 
-<section id="contact" class="contact">
-  <h2>Contact</h2>
-  <p class="lead" data-l="fr">Un stage en hydrographie, un projet, une question ? Écrivez-moi.</p>
-  <p class="lead" data-l="en">An hydrography internship, a project, a question? Write to me.</p>
-  <div class="links">
-    <a class="btn main" href="mailto:raphael.dumont@ensta.fr">raphael.dumont@ensta.fr</a>
-    <a class="btn" href="https://linkedin.com/in/raphael-dumont974" target="_blank" rel="noopener">LinkedIn</a>
-    <a class="btn" href="https://github.com/dumontrsp" target="_blank" rel="noopener">GitHub</a>
-    <a class="btn" id="cv2" href="CV_Ensta.pdf" download><span data-l="fr">CV (PDF)</span><span data-l="en">CV (PDF)</span></a>
-  </div>
-</section>
+  <!-- Colonne principale -->
+  <main>
 
-</main>
+    <section id="about">
+      <p class="lead" data-l="fr">Attiré depuis très jeune par le milieu marin, j’aime mettre à profit mes compétences techniques et scientifiques pour contribuer à la connaissance des océans et relever les défis de l’ingénierie maritime de demain.</p>
+      <p class="lead" data-l="en">Drawn to the marine world from an early age, I enjoy applying my technical and scientific skills to advance our knowledge of the oceans and take on the maritime challenges of tomorrow.</p>
+    </section>
 
-<footer><div>© 2026 Raphaël Dumont · Brest, France</div></footer>
+    <section id="path">
+      <h2><span data-l="fr">Parcours</span><span data-l="en">Background</span></h2>
+      <ol class="tl">
+        <li>
+          <div class="when" data-l="fr">Diplôme en 2028</div><div class="when" data-l="en">Graduating in 2028</div>
+          <h4>ENSTA, École Nationale Supérieure des Techniques Avancées</h4>
+          <p data-l="fr">Cycle Hydrographie & Océanographie, cursus d’ingénieur en 2 ans, certifié OHI catégorie A.</p>
+          <p data-l="en">Hydrography & Oceanography course, 2-year engineering degree, IHO Category A recognised.</p>
+        </li>
+        <li>
+          <div class="when" data-l="fr">De la prépa au M1</div><div class="when" data-l="en">Prep years to Master’s Year 1</div>
+          <h4>ISEN, Institut supérieur de l’électronique et du numérique</h4>
+          <p data-l="fr">Cycle Numérique et environnement, Brest. Semestres 4 et 8 à l’étranger :</p>
+          <p data-l="en">Digital & Environment programme, Brest. Semesters 4 and 8 abroad:</p>
+          <ul>
+            <li>UPM, Kuala Lumpur: Wildlife Management & Tropical Ecology</li>
+            <li>DLSU, <span data-l="fr">Manille</span><span data-l="en">Manila</span>: Marine Ecology & Reef Data Software Analysis</li>
+          </ul>
+        </li>
+        <li>
+          <div class="when" data-l="fr">Stage de 4 mois</div><div class="when" data-l="en">4-month internship</div>
+          <h4>IFREMER, Brest</h4>
+          <p data-l="fr">Refonte en Python d’une chaîne de traitement, auparavant gérée par Météo-France, qui calcule en temps réel les courants marins de surface à partir de bouées dérivantes.</p>
+          <p data-l="en">Redesign of a Python processing pipeline, previously run by Météo-France, that computes sea surface currents in real time from drifting buoys.</p>
+        </li>
+      </ol>
+      <p class="jobs">
+        <span data-l="fr">Jobs étudiants : baby-sitter, ouvrier agricole.</span>
+        <span data-l="en">Student jobs: babysitter, farm worker, council student worker.</span>
+      </p>
+    </section>
+
+    <section id="projects">
+      <h2><span data-l="fr">Projets</span><span data-l="en">Projects</span></h2>
+
+      <h3 data-l="fr">Projets de terrain</h3><h3 data-l="en">Field projects</h3>
+      <ul class="proj">
+        <li>
+          <b data-l="fr">Biodiversité de la mangrove, Philippines</b><b data-l="en">Mangrove biodiversity, Philippines</b>
+          <p data-l="fr">Suivi et inventaire quantitatif de la biodiversité par transects et quadrats.</p>
+          <p data-l="en">Monitoring and quantitative survey of biodiversity using transects and quadrats.</p>
+          <span class="tags">DLSU</span>
+        </li>
+        <li>
+          <b data-l="fr">Levés topographiques et raccordements géodésiques</b><b data-l="en">Topographic surveys and geodetic control ties</b>
+          <p data-l="fr">Levés de terrain et raccordements géodésiques réalisés à la station totale.</p>
+          <p data-l="en">Field surveys and geodetic control ties carried out with a total station.</p>
+          <span class="tags" data-l="fr">Station totale</span><span class="tags" data-l="en">Total station</span>
+        </li>
+        <li>
+          <b data-l="fr">Levés bathymétriques</b><b data-l="en">Bathymetric surveys</b>
+          <p data-l="fr">Conduite de levés à bord du bateau-école La Mélité.</p>
+          <p data-l="en">Surveys conducted aboard the training vessel La Mélité.</p>
+          <span class="tags" data-l="fr">Bathymétrie</span><span class="tags" data-l="en">Bathymetry</span>
+        </li>
+      </ul>
+
+      <h3 data-l="fr">Projets numériques</h3><h3 data-l="en">Digital projects</h3>
+      <ul class="proj">
+        <li>
+          <b data-l="fr">Suivi du trafic maritime à partir de données AIS</b><b data-l="en">Maritime traffic monitoring from AIS data</b>
+          <p data-l="fr">Traitement Big Data des données AIS des navires, prédiction par IA et visualisation interactive pour une application web.</p>
+          <p data-l="en">Big Data processing of vessel AIS data, AI-based prediction and interactive visualisation for a web application.</p>
+          <span class="tags" data-l="fr">ISEN · Big Data, IA</span><span class="tags" data-l="en">ISEN · Big Data, AI</span>
+        </li>
+        <li>
+          <b data-l="fr">Traitement de données bathymétriques</b><b data-l="en">Bathymetric data processing</b>
+          <p data-l="fr">Chaîne de traitement de données bathymétriques.</p>
+          <p data-l="en">Processing workflow for bathymetric data.</p>
+          <span class="tags">Python</span>
+        </li>
+        <li>
+          <b data-l="fr">Géoréférencement</b><b data-l="en">Georeferencing</b>
+          <p data-l="fr">Application de méthodes géodésiques pour géoréférencer des données.</p>
+          <p data-l="en">Application of geodetic methods to georeference data.</p>
+          <span class="tags">QGIS</span>
+        </li>
+        <li>
+          <b data-l="fr">Système proies-prédateurs</b><b data-l="en">Predator-prey system</b>
+          <p data-l="fr">Simulation à partir des équations de Lotka-Volterra.</p>
+          <p data-l="en">Simulation based on the Lotka-Volterra equations.</p>
+          <span class="tags">ISEN · Python</span>
+        </li>
+      </ul>
+
+      <h3 data-l="fr">Projets extrascolaires</h3><h3 data-l="en">Extracurricular projects</h3>
+      <ul class="proj">
+        <li>
+          <b data-l="fr">Ocean Hackathon 2025, projet BR04</b><b data-l="en">Ocean Hackathon 2025, project BR04</b>
+          <p data-l="fr">Conception d’une IA de segmentation audio/vidéo pour l’analyse automatisée de l’environnement sous-marin.</p>
+          <p data-l="en">Design of an audio/video segmentation AI for automated analysis of the underwater environment.</p>
+          <span class="tags" data-l="fr">Hackathon, IA</span><span class="tags" data-l="en">Hackathon, AI</span>
+        </li>
+        <li>
+          <b data-l="fr">Tableau de bord océanographique</b><b data-l="en">Oceanographic dashboard</b>
+          <p data-l="fr">Tableau de bord croisant données océanographiques et indicateurs biologiques.</p>
+          <p data-l="en">Dashboard combining oceanographic data and biological indicators.</p>
+          <span class="tags">Python</span>
+        </li>
+      </ul>
+      <p style="margin:1rem 0 0"><a href="https://github.com/dumontrsp" target="_blank" rel="noopener"><span data-l="fr">Voir le code sur GitHub</span><span data-l="en">See the code on GitHub</span></a></p>
+    </section>
+
+  </main>
+</div>
+
+<footer><div class="wrap">© 2026 Raphaël Dumont · Brest, France</div></footer>
 
 <script>
 (function(){
@@ -342,10 +342,8 @@ footer div{max-width:62rem;margin:0 auto}
     document.querySelectorAll("[data-set]").forEach(function(b){
       b.setAttribute("aria-pressed", b.getAttribute("data-set") === lang ? "true" : "false");
     });
-    ["cv", "cv2"].forEach(function(id){
-      var a = document.getElementById(id);
-      if (a) a.setAttribute("href", cvFiles[lang]);
-    });
+    var a = document.getElementById("cv");
+    if (a) a.setAttribute("href", cvFiles[lang]);
     if (save) { try { localStorage.setItem("lang", lang); } catch (e) {} }
   }
 
